@@ -1,4 +1,11 @@
+@if (isLoadingIconVisible) {
+  <div class="loading-overlay">
+    <img src="images/icon/loading.svg" alt="loading-icon" class="loading-icon">
+  </div>
+}
+
 <header class="header">
+  
   <div class="header__container container">
     
     <a href="" class="header__logo" aria-label="Румтибет - главная">
@@ -14,12 +21,12 @@
           </a>
         </li>
         <li class="header__nav-item">
-          <a href="" class="header__nav-link">
+          <a href="#about-hike" class="header__nav-link">
             Про гида
           </a>
         </li>
         <li class="header__nav-item">
-          <a href="" class="header__nav-link">
+          <a href="#tour-program" class="header__nav-link">
             Программа тура
           </a>
         </li>
@@ -41,11 +48,57 @@
       </ul>
     </nav>
     
-    <button class="header__btn bgc-w br-4" type="button">
+    <button class="header__consultation button" type="button">
       Консультация
     </button>
     
   </div>
+  
+  <div class="header-tools container">
+    
+      @if (isTimerVisible) {
+        <div class="header-tools__timer">
+          <p class="header-tools__timer-value">
+            {{ currentDate | date: 'dd.MM.yyyy HH:mm:ss' }}
+          </p>
+        </div>
+      } @else {
+        <div class="header-tools__counter">
+            
+          <button
+            type="button"
+            class="header-tools__counter-button button"
+            (click)="incrementCount()"
+          >
+            +
+          </button>
+            
+          <span class="header-tools__counter-value">
+            {{ count }}
+          </span>
+            
+          <button
+            type="button"
+            class="header-tools__counter-button button"
+            [disabled]="count <= 0"
+            (click)="decrementCount()"
+          >
+            -
+          </button>
+            
+        </div>
+      }
+        
+      <button
+        type="button"
+        class="header-tools__toggle-button button"
+        (click)="toggleDisplay()"
+      >
+        {{ isTimerVisible ? 'Показать кликер' : 'Показать таймер' }}
+      </button>
+
+  </div>
+  
 </header>
 <main class="main">
   <section class="hero">
@@ -56,33 +109,191 @@
       <h1 class="hero__title uppercase regular">
         Насладись прогулкой в горах с командой единомышленников
       </h1>
-      <form action="" class="hero__filter filter-tour" method="get">
+      <form
+        action=""
+        class="hero__filter filter-tour"
+        method="get"
+        #tourForm="ngForm"
+      >
         <div class="filter-tour__item">
-          <label for="tour" class="filter-tour__label">выберите из списка</label>
-          <select name="tour" id="tour" class="filter-tour__select">
-            <option value="" disabled selected>Локация для похода</option>
+          <label for="tour" class="filter-tour__label">
+            выберите из списка
+          </label>
+          <select
+            name="tour"
+            id="tour"
+            class="filter-tour__select"
+            [(ngModel)]="selectedTour"
+            required
+          >
+            <option value="" disabled>Локация для похода</option>
             <option value="jairah">Джейрах</option>
             <option value="arkhyz">Архыз</option>
             <option value="elbrus">Эльбрус</option>
           </select>
         </div>
         <div class="filter-tour__item">
-          <label for="" class="filter-tour__label">укажите дату</label>
-          <input type="date" class="filter-tour__date">
+          <label for="tourDate" class="filter-tour__label">
+            укажите дату
+          </label>
+          <input
+            type="date"
+            name="tourDate"
+            id="tourDate"
+            class="filter-tour__date"
+            [(ngModel)]="selectedTourDate"
+            required
+          >
         </div>
         <div class="filter-tour__item">
-          <label for="participants" class="filter-tour__label">выберите из списка</label>
-          <select name="participants" id="participants" class="filter-tour__select">
-            <option value="" disabled selected>Участники</option>
+          <label for="participants" class="filter-tour__label">
+            выберите из списка
+          </label>
+          <select
+            name="participants"
+            id="participants"
+            class="filter-tour__select"
+            [(ngModel)]="selectedTourParticipants"
+            required
+          >
+            <option value="" disabled>Участники</option>
             <option value="one">Один</option>
             <option value="with family">С семьей</option>
             <option value="collective">Коллектив</option>
           </select>
         </div>
-        <button class="filter-tour__btn" type="button">
+        <button
+          class="filter-tour__btn button"
+          type="button"
+          [disabled]="tourForm.invalid"
+        >
           Найти программу
         </button>
       </form>
+      
+      <div class="hero__live-input-container">
+        <div class="hero__live-input">
+          <input type="text" placeholder="Введи свое имя" [(ngModel)]="liveInput">
+        
+          <svg
+            class="hero__input-arrow"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
+            <path d="m9 18 6-6-6-6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span>{{ liveInput }}</span>
+      </div>
+      
+    </div>
+      
+  </section>
+  
+  <section class="about-hike" id="about-hike">
+    <div class="about-hike__container container">
+      
+      <div class="about-hike__gallery">
+        <img 
+          src="images/about-hike-mountain.png" 
+          alt=""
+          class="about-hike__image about-hike__image--back">
+        <img 
+          src="images/about-hike-cabin.png" 
+          alt="" 
+          class="about-hike__image about-hike__image--front">
+      </div>
+      
+      <div class="about-hike__content">
+        <div class="about-hike__header">
+          <span class="about-hike__eyebrow eyebrow">
+            о нашем походе
+          </span>
+          <h2 class="about-hike__title title">
+            Исследуйте все горные массивы мира вместе с нами
+          </h2>
+        </div>
+        <div class="about-hike__description description">
+          {{ aboutHikeDescription }}
+        </div>
+        <a href="#tour-program" class="about-hike__link button">
+          Программа тура
+        </a>
+      </div>
+      
+    </div>
+  </section>
+  
+  <section id="tour-program" class="tour-program">
+    <div class="tour-program__container container">
+      
+      <div class="tour-program__content">
+        
+        <div class="tour-program__header">
+          <span class="tour-program__eyebrow eyebrow">
+            наше предложение
+          </span>
+          
+          <h2 class="tour-program__title title">
+            Лучшие программы для тебя
+          </h2>
+        </div>
+        
+        <p class="tour-program__description description">
+          {{ tourProgramDescription }}
+        </p>
+        
+        <ul class="tour-program__advantages">
+          @for (advantage of advantages; track advantage.id) {
+            <li class="tour-program__advantage">
+              <div class="tour-program__advantage-icon"
+                [ngClass]="'tour-program__advantage-icon--' + advantage.backgroundClass"
+              >
+                <img
+                  [src]="'/images/icon/' + advantage.icon + '.svg'"
+                  alt=""
+                >
+              </div>
+              
+              <div class="tour-program__advantage-content">
+                <h3 class="tour-program__advantage-title">
+                  {{ advantage.title }}
+                </h3>
+                
+                <p class="tour-program__advantage-description">
+                  {{ advantage.description }}
+                </p>
+              </div>
+            </li>
+          }
+        </ul>
+        
+        <a href="" class="tour-program__button button">
+          Стоимость программ
+        </a>
+      </div>
+      
+      <ul class="tour-program__gallery">
+        <li class="tour-program__gallery-item">
+          <img src="images/hot-springs.png" alt="">
+        </li>
+        
+        <li class="tour-program__gallery-item">
+          <img src="images/mountain-hiking.png" alt="">
+        </li>
+        
+        <li class="tour-program__gallery-item">
+          <img src="images/snowmobile-ride.png" alt="">
+        </li>
+        
+        <li class="tour-program__gallery-item">
+          <img src="images/mountain-valley.png" alt="">
+        </li>
+      </ul>
       
     </div>
   </section>
