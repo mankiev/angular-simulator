@@ -1,16 +1,20 @@
 @use "./normalize";
 @use "./fonts";
 
-body {
-  font-family: "Nunito Sans";
-  font-optical-sizing: auto;
-}
-
 :root {
   --primary-color: #18121E;
   --secondary-color: #1A3E3E;
   --white-color: #FDFDFD;
   --yellow-color: #F2BE22;
+}
+
+body {
+  font-family: "Nunito Sans";
+  font-optical-sizing: auto;
+}
+
+a {
+  text-decoration: none;
 }
 
 .bgc-w {

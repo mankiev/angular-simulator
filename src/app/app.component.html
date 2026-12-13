@@ -4,6 +4,33 @@
   </div>
 }
 
+<ng-template #messageTemplate let-message>
+  <div class="message">
+    <img class="message__icon" src="images/icon/message.svg" alt="">
+    <div class="message__content">
+      <h3 class="message__title">
+        {{ message.type }}
+      </h3>
+      <p class="message__text">
+        {{ message.text }}
+      </p>
+    </div>
+    <button class="message__close-btn" (click)="messageService.closeMessage(message.id)">
+      <img src="images/icon/message-close-btn.svg" alt="">
+    </button>
+  </div>
+</ng-template>
+
+<div class="message-list">
+  @for (message of messageService.messages(); track message.id) {
+    <ng-container
+      [ngTemplateOutlet]="messageTemplate"
+      [ngTemplateOutletContext]="{ $implicit: message }"
+    >
+    </ng-container>
+  }
+</div>
+
 <header class="header">
   
   <div class="header__container container">
@@ -48,7 +75,7 @@
       </ul>
     </nav>
     
-    <button class="header__consultation button" type="button">
+    <button class="header__consultation-button button" type="button">
       Консультация
     </button>
     
@@ -209,20 +236,22 @@
       </div>
       
       <div class="about-hike__content">
-        <div class="about-hike__header">
+        <header class="about-hike__header">
           <span class="about-hike__eyebrow eyebrow">
             о нашем походе
           </span>
           <h2 class="about-hike__title title">
             Исследуйте все горные массивы мира вместе с нами
           </h2>
-        </div>
+        </header>
         <div class="about-hike__description description">
           {{ aboutHikeDescription }}
         </div>
-        <a href="#tour-program" class="about-hike__link button">
+        <button
+          (click)="messageService.addMessage(messageType.WARN, 'Программа недоступна')"
+          class="about-hike__link button">
           Программа тура
-        </a>
+        </button>
       </div>
       
     </div>
@@ -233,7 +262,7 @@
       
       <div class="tour-program__content">
         
-        <div class="tour-program__header">
+        <header class="tour-program__header">
           <span class="tour-program__eyebrow eyebrow">
             наше предложение
           </span>
@@ -241,7 +270,7 @@
           <h2 class="tour-program__title title">
             Лучшие программы для тебя
           </h2>
-        </div>
+        </header>
         
         <p class="tour-program__description description">
           {{ tourProgramDescription }}
@@ -272,9 +301,11 @@
           }
         </ul>
         
-        <a href="" class="tour-program__button button">
+        <button
+          (click)="messageService.addMessage(messageType.INFO, 'Стоимость направлена на почту')"
+          class="tour-program__button button">
           Стоимость программ
-        </a>
+        </button>
       </div>
       
       <ul class="tour-program__gallery">
@@ -295,6 +326,129 @@
         </li>
       </ul>
       
+    </div>
+  </section>
+  
+  <section class="popular-destinations">
+    <div class="popular-destinations__container container">
+      
+      <div class="popular-destinations__content">
+        
+        <header class="popular-destinations__header">
+          <span class="popular-destinations__eyebrow eyebrow">
+            по версии отдыхающих
+          </span>
+          
+          <h2 class="popular-destinations__title title">
+            Популярные направления
+          </h2>
+        </header>
+        
+        <ul class="popular-destinations__list">
+          @for (destination of destinations; track destination.id) {
+          <li class="popular-destinations__item">
+            <article class="destination-card">
+              <img
+                [src]="'images/' + destination.image + '.png'"
+                [alt]="destination.alt"
+                class="destination-card__image"
+              />
+              
+              <div class="destination-card__rating">
+                <img src="images/icon/star.svg" class="destination-card__rating-icon" aria-hidden="true">
+                <span class="destination-card__rating-value">
+                  {{ destination.ratingValue | number: '1.1-1' }}
+                </span>
+              </div>
+              
+              <div class="destination-card__content">
+                <header class="destination-card__header">
+                  <h3 class="destination-card__title">
+                    <a [href]="destination.href" class="destination-card__link">
+                      {{ destination.title }}
+                    </a>
+                  </h3>
+                  
+                  <p class="destination-card__description">
+                    {{ destination.description }}
+                  </p>
+                </header>
+                
+                <p class="destination-card__price">
+                  {{ destination.price }} $
+                </p>
+              </div>
+            </article>
+          </li>
+          }
+          
+        </ul>
+        
+        <button (click)="messageService.addMessage(messageType.SUCCESS,'Направления получены')"
+          class="popular-destinations__button button"
+        >
+          Рейтинг направлений
+        </button>
+        
+      </div>
+      
+    </div>
+  </section>
+  
+  <section class="travel-blog">
+    <div class="travel-blog__container container">
+      
+      <div class="travel-blog__content">
+        <header class="travel-blog__header">
+          <span class="travel-blog__eyebrow eyebrow">
+            делимся впечатлениями
+          </span>
+          
+          <h2 class="travel-blog__title title">
+            Блог о путешествиях
+          </h2>
+        </header>
+        
+        <ul class="travel-blog__list">
+          @for (blog of blogs; track blog.id) {
+            <li class="travel-blog__item">
+              <article class="blog-card">
+                <img
+                  [src]="'/images/' + blog.image + '.png'"
+                  [alt]="blog.alt"
+                  class="blog-carg__image"
+                />
+                
+                <div class="blog-card__content">
+                  <h3 class="blog-card__title">
+                    {{ blog.title }}
+                  </h3>
+                  
+                  <p class="blog-card__description">
+                    {{ blog.description }}
+                  </p>
+                  
+                  <div class="blog-card__bottom">
+                    <time datetime="" class="blog-card__date">
+                      {{ blog.date }}
+                    </time>
+                    
+                    <a [href]="blog.href" class="blog-card__read-more">
+                      читать статью
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </li>
+          }
+        </ul>
+        
+        <button
+          (click)="messageService.addMessage(messageType.ERROR, 'Материалы недоступны')"
+          class="travel-blog__button button">
+          Другие материалы
+        </button>
+      </div>
     </div>
   </section>
 </main>
