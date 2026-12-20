@@ -1,0 +1,77 @@
+<header class="header">
+  
+  <div class="header__container container">
+    
+    <a routerLink="/" class="header__logo" aria-label="Румтибет - главная">
+      <img src="/images/icon/logo.svg" alt="">
+      <span class="header__logo-text fs-16 uppercase bold">{{ logoTitle }}</span>
+    </a>
+    
+    <nav class="header__nav" aria-label="Основная навигация">
+      <ul class="header__nav-list semi-bold fs-18">
+        @for (headerItem of headerItems; track headerItem.id) {
+          <li class="header__nav-item">
+            <a [routerLink]="headerItem.link"
+              routerLinkActive="active-link"
+              [routerLinkActiveOptions]="{ exact: headerItem.link === '/' }"
+              class="header__nav-link"
+            >
+              {{ headerItem.text }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+    
+    <button class="header__consultation-button button" type="button">
+      Консультация
+    </button>
+    
+  </div>
+  
+  <div class="header-tools container">
+    
+      @if (isTimerVisible) {
+        <div class="header-tools__timer">
+          <p class="header-tools__timer-value">
+            {{ currentDate | date: 'dd.MM.yyyy HH:mm:ss' }}
+          </p>
+        </div>
+      } @else {
+        <div class="header-tools__counter">
+            
+          <button
+            type="button"
+            class="header-tools__counter-button button"
+            (click)="incrementCount()"
+          >
+            +
+          </button>
+            
+          <span class="header-tools__counter-value">
+            {{ count }}
+          </span>
+            
+          <button
+            type="button"
+            class="header-tools__counter-button button"
+            [disabled]="count <= 0"
+            (click)="decrementCount()"
+          >
+            -
+          </button>
+            
+        </div>
+      }
+        
+      <button
+        type="button"
+        class="header-tools__toggle-button button"
+        (click)="toggleDisplay()"
+      >
+        {{ isTimerVisible ? 'Показать кликер' : 'Показать таймер' }}
+      </button>
+
+  </div>
+  
+</header>

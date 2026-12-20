@@ -1,0 +1,26 @@
+<div class="message-list">
+  @for (message of messageService.messages(); track message.id) {
+    <ng-container
+      [ngTemplateOutlet]="messageTemplate"
+      [ngTemplateOutletContext]="{ $implicit: message }"
+    >
+    </ng-container>
+  }
+</div>
+
+<ng-template #messageTemplate let-message>
+  <div class="message">
+    <img class="message__icon" src="images/icon/message.svg" alt="">
+    <div class="message__content">
+      <h3 class="message__title">
+        {{ message.type }}
+      </h3>
+      <p class="message__text">
+        {{ message.text }}
+      </p>
+    </div>
+    <button class="message__close-btn" (click)="messageService.closeMessage(message.id)">
+      <img src="images/icon/message-close-btn.svg" alt="">
+    </button>
+  </div>
+</ng-template>
