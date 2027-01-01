@@ -1,29 +1,32 @@
-import { Injectable, signal, Signal, WritableSignal } from "@angular/core";
+import { Injectable } from "@angular/core";
 
 import { IMessage } from "../interfaces/message.interface";
 import { MessageType } from "../enums/Message";
+import { BehaviorSubject } from "rxjs";
 
 @Injectable({
   providedIn: "root"
 })
 export class MessageService {
-  private _messages: WritableSignal<IMessage[]> = signal<IMessage[]>([]);
-  messages: Signal<IMessage[]> = this._messages.asReadonly();
+  private messagesSubject = new BehaviorSubject<IMessage[]>([]);
+  messages$ = this.messagesSubject.asObservable();
   
   closeMessage(id: string): void {
-    this._messages.update(messages => messages.filter(message => message.id !== id));
+    const messages = this.messagesSubject.getValue();
+    const updatedMessages = messages.filter(message => message.id !== id);
+    this.messagesSubject.next(updatedMessages);
   }
   showWarn(text: string): void {
-    this.addMessage(MessageType.WARN, text)
+    this.addMessage(MessageType.WARN, text);
   }
   showError(text: string): void {
-    this.addMessage(MessageType.ERROR, text)
+    this.addMessage(MessageType.ERROR, text);
   }
   showSuccess(text: string): void {
-    this.addMessage(MessageType.SUCCESS, text)
+    this.addMessage(MessageType.SUCCESS, text);
   }
   showInfo(text: string): void {
-    this.addMessage(MessageType.INFO, text)
+    this.addMessage(MessageType.INFO, text);
   }
   
   private addMessage(type: MessageType, text: string): void {
@@ -35,10 +38,12 @@ export class MessageService {
       text
     }
     
-    this._messages.update(messages => [newMessage, ...messages]);
+    const messages: IMessage[] = this.messagesSubject.getValue();
+    
+    this.messagesSubject.next([newMessage, ...messages]);
     
     setTimeout(() => {
-      this.closeMessage(id)
+      this.closeMessage(id);
     }, 5000);
   }
 }

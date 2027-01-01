@@ -11,11 +11,12 @@ import { HeaderComponent } from './shared/header/header.component';
 import { FooterComponent } from './shared/footer/footer.component';
 import { RouterOutlet } from '@angular/router';
 import { MessageComponent } from './shared/message/message.component';
+import { LoaderComponent } from './shared/loader/loader.component';
 
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, CommonModule, HeaderComponent, FooterComponent, RouterOutlet, MessageComponent],
+  imports: [FormsModule, CommonModule, HeaderComponent, FooterComponent, RouterOutlet, MessageComponent, LoaderComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })

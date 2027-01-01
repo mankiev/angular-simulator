@@ -1,1 +1,97 @@
-<h1>users-page works!</h1>
+<div class="users">
+  <div class="users-container">
+    <h1 class="users-title">
+      Список пользователей
+    </h1>
+    <ul class="users-list">
+      @for (user of (users$ | async) ?? []; track user.id) {
+        <li class="user-item">
+          <article class="user-card">
+  
+            <header class="user-card__header">
+              <h2 class="user-card__name">{{ user.name }}</h2>
+              <p class="user-card__username">{{ user.username }}</p>
+            </header>
+  
+            <section class="user-card__section">
+              <h3 class="user-card__title">Контакты</h3>
+  
+              <dl class="user-card__details">
+                <div class="user-card__detail">
+                  <dt class="user-card__label">Эл. почта:</dt>
+                  <dd class="user-card__value user-card__value--orange">{{ user.email }}</dd>
+                </div>
+  
+                <div class="user-card__detail">
+                  <dt class="user-card__label">Телефон:</dt>
+                  <dd class="user-card__value">{{ user.phone }}</dd>
+                </div>
+  
+                <div class="user-card__detail">
+                  <dt class="user-card__label">Веб-сайт:</dt>
+                  <dd class="user-card__value user-card__value--orange">{{ user.website }}</dd>
+                </div>
+              </dl>
+            </section>
+  
+            <section class="user-card__section">
+              <h3 class="user-card__title">Адрес проживания</h3>
+  
+              <dl class="user-card__details">
+                <div class="user-card__detail">
+                  <dt class="user-card__label">Город:</dt>
+                  <dd class="user-card__value">{{ user.address.city }}</dd>
+                </div>
+  
+                <div class="user-card__detail">
+                  <dt class="user-card__label">Улица:</dt>
+                  <dd class="user-card__value">{{ user.address.street }}</dd>
+                </div>
+  
+                <div class="user-card__detail">
+                  <dt class="user-card__label">Офис:</dt>
+                  <dd class="user-card__value">{{ user.address.suite }}</dd>
+                </div>
+  
+                <div class="user-card__detail">
+                  <dt class="user-card__label">Индекс:</dt>
+                  <dd class="user-card__value">{{ user.address.zipcode }}</dd>
+                </div>
+  
+                <div class="user-card__detail">
+                  <dt class="user-card__label">Координаты:</dt>
+                  <dd class="user-card__value">
+                    {{ user.address.geo.lat }}, {{ user.address.geo.lng }}
+                  </dd>
+                </div>
+              </dl>
+            </section>
+  
+            <section class="user-card__section">
+              <h3 class="user-card__title">Место работы</h3>
+  
+              <dl class="user-card__details">
+                <div class="user-card__detail">
+                  <dt class="user-card__label">Компания:</dt>
+                  <dd class="user-card__value">{{ user.company.name }}</dd>
+                </div>
+  
+                <div class="user-card__detail">
+                  <dt class="user-card__label">Миссия:</dt>
+                  <dd class="user-card__value user-card__value--grey">{{ user.company.catchPhrase }}</dd>
+                </div>
+  
+                <div class="user-card__detail">
+                  <dt class="user-card__label">Специализация:</dt>
+                  <dd class="user-card__value">{{ user.company.bs }}</dd>
+                </div>
+              </dl>
+            </section>
+          </article>
+        </li>
+      } @empty {
+        <p class="empty-state">Нет пользователей для отображения</p>
+      }
+    </ul>
+  </div>
+</div>

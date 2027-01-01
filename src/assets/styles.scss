@@ -13,6 +13,10 @@ body {
   font-optical-sizing: auto;
 }
 
+body:has(.loading-overlay) {
+  overflow: hidden;
+}
+
 a {
   text-decoration: none;
 }
